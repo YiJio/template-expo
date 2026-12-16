@@ -16,7 +16,8 @@
     "submit:ios": "npx eas-cli@latest submit --platform ios --profile production",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "doctor": "npx expo-doctor@latest"
+    "doctor": "npx expo-doctor@latest",
+    "add:wechat": "node scripts/add-wechat.js"
   },
   "engines": {
     "node": ">=22.13.0"

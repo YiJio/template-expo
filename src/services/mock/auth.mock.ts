@@ -19,6 +19,13 @@ export const authService: AuthService = {
 	async signIn({ email }) {
 		return save({ id: 'mock', email, username: email.split('@')[0], displayName: email.split('@')[0] });
 	},
+	async signInWithWeChat() {
+		return save({ id: 'mock', email: null, displayName: 'WeChat user' });
+	},
+	async linkWeChat() {},
+	async linkPassword({ email }) {
+		return save({ ...(await this.getCurrentUser())!, email });
+	},
 	async signOut() {
 		await AsyncStorage.removeItem(KEY);
 	},

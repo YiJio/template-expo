@@ -10,6 +10,8 @@ interface UserContextType {
 	isLoading: boolean;
 	signIn: (data: Credentials) => Promise<void>;
 	signUp: (data: Credentials) => Promise<void>;
+	signInWithWeChat: (code: string) => Promise<void>;
+	linkPassword: (data: Credentials) => Promise<void>;
 	signOut: () => Promise<void>;
 	deleteAccount: (password: string) => Promise<void>;
 }
@@ -36,6 +38,8 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
 
 	const signIn = async (data: Credentials) => setUser(await authService.signIn(data));
 	const signUp = async (data: Credentials) => setUser(await authService.signUp(data));
+	const signInWithWeChat = async (code: string) => setUser(await authService.signInWithWeChat(code));
+	const linkPassword = async (data: Credentials) => setUser(await authService.linkPassword(data));
 	const signOut = async () => {
 		await authService.signOut();
 		setUser(null);
@@ -46,7 +50,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
 	};
 
 	return (
-		<UserContext.Provider value={{ user, isLoading, signIn, signUp, signOut, deleteAccount }}>
+		<UserContext.Provider value={{ user, isLoading, signIn, signUp, signInWithWeChat, linkPassword, signOut, deleteAccount }}>
 			{children}
 		</UserContext.Provider>
 	);

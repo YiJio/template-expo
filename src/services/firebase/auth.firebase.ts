@@ -17,6 +17,16 @@ export const authService: AuthService = {
 	async signIn({ email, password }) {
 		return toUser((await signInWithEmailAndPassword(getFirebaseAuth(), email, password)).user);
 	},
+	// Firebase has no WeChat provider: use the `rest` services for WeChat login
+	async signInWithWeChat() {
+		throw new Error('WeChat login needs your own API (rest services).');
+	},
+	async linkWeChat() {
+		throw new Error('WeChat login needs your own API (rest services).');
+	},
+	async linkPassword() {
+		throw new Error('Firebase accounts already have a password.');
+	},
 	async signOut() {
 		await signOut(getFirebaseAuth());
 	},

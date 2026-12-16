@@ -33,6 +33,36 @@ npm run dev      # scan the QR code with the Expo Go app on your phone
   * ? - database
   * ...
 
+## Running It on Windows
+
+### On your own phone (easiest)
+
+1. Install **Expo Go** from Google Play.
+2. Run `npm run dev` and scan the QR code with Expo Go.
+
+The phone and computer must be on the same Wi-Fi. If they cannot connect (office or public Wi-Fi, VPN, firewall), use `npx expo start --tunnel`, which is slower.
+
+iPhone: Expo's [setup guide](https://docs.expo.dev/get-started/set-up-your-environment/) says Expo Go on a physical iPhone now needs a paid Apple Developer account (installed through `npx eas-cli@latest go` and TestFlight). Check the guide before relying on it.
+
+### On the Android emulator
+
+1. Install [Android Studio](https://developer.android.com/studio). In **More Actions > SDK Manager** install an SDK Platform and, under SDK Tools, *Android Emulator* and *Platform-Tools*.
+2. In **Virtual Device Manager**, create a phone.
+3. Tell Windows where the SDK is (once, in PowerShell, then reopen VS Code):
+
+```powershell
+[Environment]::SetEnvironmentVariable('ANDROID_HOME', "$env:LOCALAPPDATA\Android\Sdk", 'User')
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$env:LOCALAPPDATA\Android\Sdk\platform-tools", 'User')
+```
+
+4. Start the phone from Device Manager, then `npm run android`. It installs Expo Go on the emulator for you.
+
+VS Code: the **Expo Tools** extension helps with `app.json` and `eas.json`.
+
+### Development builds
+
+Libraries with their own native code (WeChat, some Firebase products) do not run in Expo Go. Build your own dev app with `npx expo install expo-dev-client`, then `npx expo run:android`. That also needs a JDK (Expo's docs ask for JDK 17: `winget install Microsoft.OpenJDK.17`) and `JAVA_HOME`.
+
 ## Scripts
 
 | Command | Does |
@@ -43,6 +73,7 @@ npm run dev      # scan the QR code with the Expo Go app on your phone
 | `npm run build:android` / `build:ios` / `build:all` | Store build |
 | `npm run submit:android` / `submit:ios` | Upload the latest build to the store |
 | `npm run typecheck`, `npm run lint` | Check the code |
+| `npm run add:wechat` | Add WeChat login (see below) |
 | `npm run doctor` | Check the Expo setup and versions |
 
 ## Project Structure
@@ -93,7 +124,27 @@ Screens import from `@/services`. One line in `src/services/index.ts` picks the 
 
 **Firebase:** create a project in the Firebase console, enable **Authentication > Email/Password** and **Firestore**, add a *Web* app and copy its config into `.env`, then publish `services/firebase/firestore.rules`. Those rules are what protect your data. This uses the Firebase JS SDK, which works in Expo Go; push notifications, Crashlytics or Analytics need `@react-native-firebase` and a development build instead.
 
-**REST:** a phone cannot reach `localhost`, so use your computer's network IP (`10.0.2.2` on the Android emulator). Release builds need an `https` URL. **Account deletion needs a `DELETE /auth/me` route, which template-node and template-nest do not have yet.**
+**REST:** a phone cannot reach `localhost`, so use your computer's network IP (`10.0.2.2` on the Android emulator). Release builds need an `https` URL.
+
+## WeChat Login (optional)
+
+Not installed by default, so the app keeps working in Expo Go. Add it only to projects that need it:
+
+```bash
+npm run add:wechat -- wx1234567890abcdef example.com
+```
+
+This installs `expo-wechat`, edits `app.json`, adds the values to `.env`, and turns on the **Sign in with WeChat** and **Bind WeChat** buttons.
+
+Before it can work you need:
+
+1. A developer account and an approved **mobile app** on [open.weixin.qq.com](https://open.weixin.qq.com), with WeChat Login enabled. Check their requirements first: approval takes time and may require a verified company.
+2. A domain set up as an iOS [universal link](https://developer.apple.com/documentation/xcode/supporting-associated-domains), the same one you give WeChat. Also register your Android package name and signature there.
+3. The `rest` services, pointing at template-node or template-nest with `WECHAT_APP_ID` and `WECHAT_APP_SECRET` set. **The AppSecret stays on the server.** Firebase has no WeChat provider.
+4. A development build, because Expo Go cannot load WeChat's code: `npx expo install expo-dev-client`, then `npx expo run:android` or an EAS build.
+5. To show your privacy consent before WeChat starts, and, on iOS, an equivalent private sign-in option such as Sign in with Apple (guideline 4.8).
+
+Binding works like the other templates: one account can have WeChat and email, and a WeChat that belongs to another account is never moved.
 
 ## Conventions
 
@@ -219,6 +270,7 @@ _Delete this section once the project is set up._
 - [ ] `lib/firebase.ts` + `firebase`
 - [ ] `dropdown/`, `date-field/` + `@react-native-community/datetimepicker`
 - [ ] Sample `items` screens and `modal.tsx`
+- [ ] `extras/`, `scripts/add-wechat.js` and the `add:wechat` script, if you will never use WeChat
 - [ ] `notes.txt`
 
 ## Changelog
