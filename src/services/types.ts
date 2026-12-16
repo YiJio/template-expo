@@ -9,6 +9,10 @@ export interface AuthService {
 	getCurrentUser(): Promise<User | null>;
 	/** required by both app stores when an app lets people create accounts */
 	deleteAccount(password: string): Promise<void>;
+	// binding: several sign-in methods, one account
+	signInWithWeChat(code: string): Promise<User>;
+	linkWeChat(code: string): Promise<void>;
+	linkPassword(data: Credentials): Promise<User>;
 }
 
 export interface ItemsService {

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Alert, Text } from 'react-native';
 // components
 import { Button, TextField } from './primitives';
+import { SocialButtons } from './social-buttons';
 import { Screen } from './templates';
 // constants
 import { fontSize } from '@/constants/theme';
@@ -40,6 +41,7 @@ export const AuthForm = ({ title, withUsername = false, onSubmit, children }: Au
 			<TextField label='Email' value={email} onChangeText={setEmail} autoCapitalize='none' autoComplete='email' keyboardType='email-address' />
 			<TextField label='Password' value={password} onChangeText={setPassword} secureTextEntry />
 			<Button title={title} onPress={submit} />
+			<SocialButtons mode='signin' />
 			{children}
 		</Screen>
 	);

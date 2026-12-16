@@ -2,7 +2,8 @@
 
 export interface User {
 	id: string;
-	email: string;
+	/** null for people who only use WeChat */
+	email: string | null;
 	username?: string | null;
 	displayName?: string | null;
 }
