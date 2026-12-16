@@ -1,0 +1,11 @@
+NOTES TO MYSELF FOR PROJECTS
+
+- EDIT THE PACKAGE.JSON AND APP.JSON FILES FIRST BEFORE RUNNING `npm i`!!!
+
+- CHOOSE THE BUNDLE ID / PACKAGE NAME CAREFULLY: it cannot change after release.
+
+- Add packages with `npx expo install <name>`, not `npm i`, so versions match the Expo SDK.
+
+- Delete what you don't need (see "Trimming Checklist" in README.md).
+
+- Uncomment from .gitignore.
